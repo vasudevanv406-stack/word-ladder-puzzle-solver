@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Word Ladder Solver</title>
+    <link rel="stylesheet" href="static/style.css">
+</head>
+<body>
+<div class="scanlines"></div>
+<div class="particles"></div>
+<div class="box">
+   <h1 class="typing">🧩 Word Ladder Puzzle Solver</h1>
+
+    <!-- SIMPLE REDIRECT -->
+   <form action="result.html" method="GET">
+
+    <input type="text" name="start" placeholder="Start Word" required>
+    <input type="text" name="end" placeholder="End Word" required>
+
+    <button type="submit">🚀 Solve</button>
+
+</form>
+
+</div>
+<script>
+document.addEventListener("mousemove", e => {
+    const cursor = document.body;
+    cursor.style.setProperty('--x', e.clientX + 'px');
+    cursor.style.setProperty('--y', e.clientY + 'px');
+});
+</script>
+<script>
+if(document.referrer.indexOf("login") === -1) {
+    window.location.href = "login.html";
+}
+</script>
+<script>
+document.addEventListener("mousemove", e => {
+    document.body.style.setProperty('--x', e.clientX + 'px');
+    document.body.style.setProperty('--y', e.clientY + 'px');
+});
+
+// particles
+for(let i=0;i<40;i++){
+    let p = document.createElement("span");
+    p.style.left = Math.random()*100 + "vw";
+    p.style.animationDuration = (5 + Math.random()*5) + "s";
+    document.querySelector(".particles").appendChild(p);
+}
+</script>
+</body>
+</html>O

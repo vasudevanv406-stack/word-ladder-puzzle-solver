@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Result</title>
+    <link rel="stylesheet" href="../../static/style.css">
+</head>
+<body>
+
+<div class="box">
+    <h1>⚡ word ladder</h1>
+
+    <div id="graph" class="graph-container"></div>
+
+    <div class="back-container">
+    <a href="index.html" class="back-btn">⬅ Back</a>
+</div>
+</div>
+
+
+<script>
+const dictionary =["hit","hot","dot","dog","cog","log","lot","hog","cot",
+"cat","bat","rat","mat","hat",
+"bad","had","pad","sad","mad","lad",
+"bag","rag","tag","nag","lag",
+"fog","bog",
+"dig","fig","big","pig","wig","rig",
+"sip","tip","lip","dip","hip","rip",
+"map","cap","tap","lap","sap","gap","nap",
+"man","fan","pan","can","ran","tan",
+"sun","fun","run","bun","gun","pun",
+"cup","sup","tub","rub","cub","sub",
+"bed","red","led","fed","wed",
+"net","pet","set","get","let","met","bet"]
+
+function getQueryParams() {
+    const params = new URLSearchParams(window.location.search);
+    return {
+        start: params.get("start") ? params.get("start").toLowerCase() : null,
+        end: params.get("end") ? params.get("end").toLowerCase() : null
+    };
+}
+
+function oneLetterDiff(a, b) {
+    if (a.length !== b.length) return false;
+    let diff = 0;
+    for (let i = 0; i < a.length; i++) {
+        if (a[i] !== b[i] && ++diff > 1) return false;
+    }
+    return diff === 1;
+}
+
+function solveWordLadder(start, end) {
+    if (!start || !end || start.length !== end.length) return null;
+
+    const words = [...dictionary];
+    const startIndex = words.indexOf(start);
+    const endIndex = words.indexOf(end);
+
+    if (startIndex === -1) words.push(start);
+    if (endIndex === -1) words.push(end);
+
+    const finalStartIndex = words.indexOf(start);
+    const finalEndIndex = words.indexOf(end);
+
+    const queue = [finalStartIndex];
+    const visited = new Array(words.length).fill(false);
+    const parent = new Array(words.length).fill(-1);
+    visited[finalStartIndex] = true;
+
+    while (queue.length) {
+        const current = queue.shift();
+        if (current === finalEndIndex) {
+            const path = [];
+            let node = current;
+            while (node !== -1) {
+                path.push(words[node]);
+                node = parent[node];
+            }
+            return path.reverse();
+        }
+
+        for (let i = 0; i < words.length; i++) {
+            if (!visited[i] && oneLetterDiff(words[current], words[i])) {
+                visited[i] = true;
+                parent[i] = current;
+                queue.push(i);
+            }
+        }
+    }
+
+    return null;
+}
+
+function renderResult(path, start, end) {
+    const container = document.getElementById("graph");
+    if (!path) {
+        container.innerText = `No transformation found for "${start}" → "${end}".`;
+        return;
+    }
+
+    container.innerHTML = "";
+    path.forEach((word, index) => {
+        const node = document.createElement("div");
+        node.className = "node";
+        node.innerText = word;
+        container.appendChild(node);
+        if (index < path.length - 1) {
+            const arrow = document.createElement("div");
+            arrow.className = "arrow";
+            arrow.innerText = "→";
+            container.appendChild(arrow);
+        }
+    });
+}
+
+const params = getQueryParams();
+const path = solveWordLadder(params.start, params.end);
+renderResult(path, params.start, params.end);
+</script>
+<script>
+document.addEventListener("mousemove", e => {
+    document.body.style.setProperty('--x', e.clientX + 'px');
+    document.body.style.setProperty('--y', e.clientY + 'px');
+});
+
+// particles
+for(let i=0;i<40;i++){
+    let p = document.createElement("span");
+    p.style.left = Math.random()*100 + "vw";
+    p.style.animationDuration = (5 + Math.random()*5) + "s";
+    document.querySelector(".particles").appendChild(p);
+}
+</script>
+</body>
+</html>
